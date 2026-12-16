@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-request-xray"
+version = "0.1.0"
+description = "See what Claude Code and Codex send to the API and what each part costs. One run, no certificate authority, stdlib only."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["claude-code", "codex-cli", "tokens", "cost", "proxy", "context-window", "mcp"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Typing :: Typed"]
+
+[project.scripts]
+axr = "agent_request_xray.cli:main"
+agent-request-xray = "agent_request_xray.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_request_xray"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/agent_request_xray/prices" = "agent_request_xray/prices"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "I", "UP", "B", "PLW1514"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
